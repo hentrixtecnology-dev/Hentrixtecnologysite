@@ -59,15 +59,15 @@ body{background:#080503}
 <section id="contract"><h2>Service contract</h2><form id="f" class="c">
 <label for="fn">Full name</label><input id="fn" name="name" autocomplete="name" required>
 <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required>
-<label for="phone">Phone number (include country code)</label><input id="phone" name="phone" type="tel" autocomplete="tel" required>
-<h3>Project brief</h3><p>Tell us what you have in mind. The more detail you share, the better we can shape the design and estimate.</p>
+<label for="phone">Phone number (include country code)</label><input id="phone" name="phone" type="tel" autocomplete="tel">
+<h3>Project brief</h3><p>These questions are optional. Share whichever details you already know.</p>
 <label for="project-type">What are you looking to build?</label>
-<select id="project-type" name="project_type" required><option value="">Choose a project type</option><option>Mobile app</option><option>Website</option><option>App and website</option><option>Other digital product</option></select>
-<label for="project-name">What should the app or website be called?</label><input id="project-name" name="project_name" placeholder="Working name or brand name" required>
-<label for="project-goal">Who will use it, and what should it help them do?</label><textarea id="project-goal" name="project_goal" placeholder="Describe your audience, the problem you want to solve, and what success looks like." required></textarea>
-<label for="design-style">How would you like it to look and feel?</label><textarea id="design-style" name="design_style" placeholder="For example: clean and minimal, bold and colourful, premium, playful, or similar to a site you like." required></textarea>
+<select id="project-type" name="project_type"><option value="">Choose a project type</option><option>Mobile app</option><option>Website</option><option>App and website</option><option>Other digital product</option></select>
+<label for="project-name">What should the app or website be called?</label><input id="project-name" name="project_name" placeholder="Working name or brand name">
+<label for="project-goal">Who will use it, and what should it help them do?</label><textarea id="project-goal" name="project_goal" placeholder="Describe your audience, the problem you want to solve, and what success looks like."></textarea>
+<label for="design-style">How would you like it to look and feel?</label><textarea id="design-style" name="design_style" placeholder="For example: clean and minimal, bold and colourful, premium, playful, or similar to a site you like."></textarea>
 <label for="brand-colors">Do you have brand colours or colours you want us to use?<small>Share colour names or hex codes (for example, navy blue or #14213D). Mention any colours to avoid.</small></label><input id="brand-colors" name="brand_colors" placeholder="Preferred colours, hex codes, or no preference">
-<label for="features">What should the app or website do?<small>List the key features and actions users need, in order of importance.</small></label><textarea id="features" name="key_features" placeholder="For example: create an account, browse products, book appointments, make payments, contact support." required></textarea>
+<label for="features">What should the app or website do?<small>List the key features and actions users need, in order of importance.</small></label><textarea id="features" name="key_features" placeholder="For example: create an account, browse products, book appointments, make payments, contact support."></textarea>
 <label for="platform">Which devices or platforms should it support?</label>
 <select id="platform" name="platform"><option value="">Not sure yet</option><option>Android</option><option>iPhone (iOS)</option><option>Android and iPhone</option><option>Web browser</option><option>Web and mobile</option></select>
 <label for="reference">Any websites, apps, or examples you like?<small>Share links and tell us what you like about them.</small></label><textarea id="reference" name="design_references" placeholder="Paste links or describe examples"></textarea>
@@ -95,8 +95,8 @@ const FORM_ID='maejkypl';
 $('f').onsubmit=async e=>{e.preventDefault();const m=$('ms');
 if($('sg').value.trim().toLowerCase()!==$('fn').value.trim().toLowerCase()){m.textContent='Your signature must match your full name.';return}
 m.textContent='Sending…';
-const data={...Object.fromEntries(new FormData($('f')).entries()),package:$('pk').selectedOptions[0].text,total:'₦'+$('tt').value,deposit:$('dp').textContent,date:new Date().toLocaleString()};
-try{const r=await fetch('https://formspree.io/f/'+FORM_ID,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});if(!r.ok)throw 0;m.textContent='Contract sent. Please pay the deposit of '+data.deposit+' to begin.'}catch(x){m.textContent='Sending failed. Please try again.'}};
+const data={...Object.fromEntries(new FormData($('f')).entries()),_replyto:$('email').value,_subject:'New Hentrix Technology project inquiry',package:$('pk').selectedOptions[0].text,total:'₦'+$('tt').value,deposit:$('dp').textContent,date:new Date().toLocaleString()};
+try{const r=await fetch('https://formspree.io/f/'+FORM_ID,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});let result;try{result=await r.json()}catch(parseError){m.textContent=!r.ok?'Form submission was rejected (HTTP '+r.status+'). Please try again or contact us by email.':'The form service response could not be confirmed. Please check your email before retrying.';return}if(!r.ok){const detail=result&&Array.isArray(result.errors)?result.errors.map(error=>error.message).join(' '):'';m.textContent=detail||'Form submission was rejected (HTTP '+r.status+'). Please try again or contact us by email.';return}m.textContent='Your request was submitted successfully. We will contact you soon.'}catch(error){m.textContent='Could not connect to the form service, so your request was not sent. Please try again or contact us by email.'}};
 </script><script>document.querySelector('.hero').insertAdjacentHTML('beforeend','<div class="fan"><div>Your app 1</div><div>Your app 2</div><div>Your app 3</div></div>')</script>
 <script>(()=>{
 const an=(n,v,d,b=0)=>`<animate attributeName="${n}" values="${v}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/>`;
